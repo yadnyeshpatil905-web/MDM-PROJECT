@@ -16,7 +16,7 @@ import { PpgSimulator } from './services/ppgEngine';
 import { parseArduinoSerialLine } from './services/serialParser';
 import { sounds } from './audio/soundEffects';
 import { fridayVoice } from './audio/fridayVoice';
-import { api, sessionAuth } from './services/api';
+import { api, API_BASE, sessionAuth } from './services/api';
 import { SYSTEM_STATES } from './types/constants';
 
 export default function App() {
@@ -128,7 +128,7 @@ export default function App() {
 
   // Initialize Socket.IO connection to backend server
   useEffect(() => {
-    const backendUrl = import.meta.env?.VITE_API_URL || 'http://localhost:5000';
+    const backendUrl = API_BASE || 'http://localhost:5000';
     const socket = io(backendUrl, { reconnectionAttempts: 5 });
 
     socket.on('connect', () => {

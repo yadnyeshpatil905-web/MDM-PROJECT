@@ -3,7 +3,9 @@
  * Communicates with backend endpoints running on http://localhost:5000 (or VITE_API_URL).
  */
 
-export const API_BASE = import.meta.env?.VITE_API_URL || 'http://localhost:5000';
+export const API_BASE =
+  import.meta.env?.VITE_API_URL ||
+  (import.meta.env?.DEV ? 'http://localhost:5000' : (typeof window !== 'undefined' ? window.location.origin : ''));
 
 let currentSessionToken = null;
 
